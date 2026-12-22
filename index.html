@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Cafe 2 — Basic English 3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-unit-id="home" data-total-sections="0">
+
+<header>
+  <div class="wrap nav-row">
+    <a href="#home" class="brand">
+      <svg class="cup" viewBox="0 0 64 64">
+        <path d="M12 24h32v18a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V24z" fill="#2f8fe0"/>
+        <path d="M44 28h6a7 7 0 0 1 0 14h-6v-14z" fill="none" stroke="#2f8fe0" stroke-width="4"/>
+        <ellipse cx="22" cy="20" rx="4" ry="6" fill="#dff0ff"/>
+        <ellipse cx="30" cy="16" rx="4" ry="6" fill="#dff0ff"/>
+        <circle cx="20" cy="46" r="2.4" fill="#fff"/>
+      </svg>
+      Language Cafe 2
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="#home" class="active">🏠 Home</a></li>
+        <li><a href="#units">📖 12 Units</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <span class="streak-chip">🔥 <span id="streakVal">1</span></span>
+      <span class="streak-chip" style="border-color:var(--blue-300);background:var(--blue-100);color:var(--blue-700);">⭐ <span id="xpVal">0</span> XP</span>
+      <div class="avatar">🙂</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="snowflakes" id="snowflakes"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">❄️ English Learning Playground</span>
+      <h1>Basic English 3 <span class="spark">✨</span></h1>
+      <p class="tagline">Học một chút. Luyện thật nhiều. Chơi cùng Ice Bear.</p>
+      <div class="hero-ctas">
+        <a href="#units" class="btn">Bắt đầu học ▶</a>
+      </div>
+    </div>
+    <div class="hero-bear-wrap">
+      <svg class="hero-bear" viewBox="0 0 320 320">
+        <ellipse cx="160" cy="300" rx="130" ry="18" fill="#9fd4ff" opacity=".6"/>
+        <ellipse cx="160" cy="230" rx="105" ry="78" fill="#ffffff" stroke="#dbeeff" stroke-width="4"/>
+        <ellipse cx="75" cy="235" rx="24" ry="30" fill="#ffffff" stroke="#dbeeff" stroke-width="4"/>
+        <ellipse cx="245" cy="235" rx="24" ry="30" fill="#ffffff" stroke="#dbeeff" stroke-width="4"/>
+        <path d="M70 165 C40 185 40 225 70 235 C60 205 62 180 70 165 Z" fill="#2f8fe0"/>
+        <path d="M250 165 C280 185 280 225 250 235 C260 205 258 180 250 165 Z" fill="#2f8fe0"/>
+        <path d="M60 180 C90 205 230 205 260 180 L250 220 C200 240 120 240 70 220 Z" fill="#1a5bb0"/>
+        <circle cx="160" cy="105" r="78" fill="#ffffff" stroke="#dbeeff" stroke-width="4"/>
+        <circle cx="105" cy="52" r="20" fill="#ffffff" stroke="#dbeeff" stroke-width="4"/>
+        <circle cx="215" cy="52" r="20" fill="#ffffff" stroke="#dbeeff" stroke-width="4"/>
+        <circle cx="105" cy="54" r="9" fill="#ffe3e3"/>
+        <circle cx="215" cy="54" r="9" fill="#ffe3e3"/>
+        <ellipse cx="160" cy="120" rx="34" ry="26" fill="#ffffff" stroke="#e7f2ff" stroke-width="2"/>
+        <ellipse cx="160" cy="108" rx="13" ry="9" fill="#14161a"/>
+        <circle cx="134" cy="98" r="7" fill="#14161a"/>
+        <circle cx="186" cy="98" r="7" fill="#14161a"/>
+        <circle cx="131" cy="95" r="2.2" fill="#fff"/>
+        <circle cx="183" cy="95" r="2.2" fill="#fff"/>
+        <path d="M148 128 Q160 134 172 128" stroke="#14161a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M92 190 C130 208 190 208 228 190 L225 150 C190 168 130 168 95 150 Z" fill="#2f8fe0"/>
+        <path d="M150 190 L140 230 L168 226 L160 190 Z" fill="#1a5bb0"/>
+        <ellipse cx="58" cy="245" rx="16" ry="20" fill="#ffffff" stroke="#dbeeff" stroke-width="3"/>
+        <ellipse cx="262" cy="245" rx="16" ry="20" fill="#ffffff" stroke="#dbeeff" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+  <div class="mountains"><div class="m2"></div><div class="m1"></div></div>
+</section>
+
+<section class="section" id="units">
+  <div class="wrap">
+    <div class="section-head"><span class="ico">🐾</span><h2>Explore 12 Units</h2></div>
+    <p class="section-sub">Đi theo con đường tuyết — mở khóa từng Unit cùng Ice Bear</p>
+    <div class="trail" id="trail"></div>
+  </div>
+</section>
+
+<footer class="unit-footer">
+  <div class="wrap">Language Cafe 2 · Basic English 3</div>
+  <div class="credit">Made with ❄️ for curious learners, accompanied by Ice Bear 🐻‍❄️</div>
+</footer>
+
+<script>
+  window.BEAR_TIPS = [
+    'Chào bạn! Sẵn sàng học Tiếng Anh 3 chưa?',
+    'Mỗi Unit có 1 email mẫu đề thi cuối kỳ đó!',
+    'Làm xong 1 phần, Ice Bear sẽ nhớ ngay!',
+    'Cố lên, học một chút mỗi ngày thôi!',
+  ];
+</script>
+<script src="assets/exercises.js"></script>
+<script src="assets/tracking-config.js"></script>
+<script src="assets/tracking.js"></script>
+<script src="assets/companion.js"></script>
+<script>
+(function(){
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mainNav = document.getElementById('mainNav');
+  hamburgerBtn.addEventListener('click', () => mainNav.classList.toggle('open'));
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+  const snowBox = document.getElementById('snowflakes');
+  const flakeChars = ['❄','❅','❆'];
+  for (let i=0;i<30;i++){
+    const s = document.createElement('span');
+    s.textContent = flakeChars[Math.floor(Math.random()*flakeChars.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.fontSize = (10 + Math.random()*16) + 'px';
+    s.style.animationDuration = (8 + Math.random()*10) + 's';
+    s.style.animationDelay = (Math.random()*10) + 's';
+    snowBox.appendChild(s);
+  }
+
+  const units = [
+    {n:'01', title:'Relationships', ico:'👪', href:'units/unit-01/index.html'},
+    {n:'02', title:'Living', ico:'🏙️', href:'units/unit-02/index.html'},
+    {n:'03', title:'Travel', ico:'✈️', href:'units/unit-03/index.html'},
+    {n:'04', title:'Socializing', ico:'🎉', href:'units/unit-04/index.html'},
+    {n:'05', title:'Work', ico:'💼', href:'units/unit-05/index.html'},
+    {n:'06', title:'Health', ico:'🏥', href:'units/unit-06/index.html'},
+    {n:'07', title:'Mind', ico:'🧠', href:'units/unit-07/index.html'},
+    {n:'08', title:'Art', ico:'🎨', href:'units/unit-08/index.html'},
+    {n:'09', title:'Money', ico:'💰', href:'units/unit-09/index.html'},
+    {n:'10', title:'Science and Technology', ico:'🔬', href:'units/unit-10/index.html'},
+    {n:'11', title:'Natural World', ico:'🌋', href:'units/unit-11/index.html'},
+    {n:'12', title:'Media', ico:'📺', href:'units/unit-12/index.html'},
+  ];
+
+  const PROGRESS_KEY = 'lc_progress_v1';
+  function loadDone(){ try{ return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || []; }catch(e){ return []; } }
+
+  function renderTrail(){
+    const done = loadDone();
+    const trail = document.getElementById('trail');
+    trail.innerHTML = '';
+    let nextIndex = units.findIndex((u,i)=> !done.includes(i+1));
+    if(nextIndex === -1) nextIndex = units.length;
+
+    units.forEach((u,i)=>{
+      const idx = i+1;
+      const isDone = done.includes(idx);
+      const isLocked = idx!==1 && !done.includes(idx-1) && !isDone;
+      const isCurrent = idx-1 === nextIndex && !isDone;
+
+      const node = document.createElement('div');
+      node.className = 'unit-node';
+      node.innerHTML = `
+        <div class="unit-card ${isLocked?'locked':''} ${isCurrent?'current':''}">
+          ${isCurrent ? '<span class="here-badge">🐻‍❄️ You are here</span>' : ''}
+          <span class="unit-num">${u.n}</span>
+          ${isLocked ? '<span class="lock-badge">🔒</span>' : ''}
+          <div class="unit-ico">${u.ico}</div>
+          <div class="unit-body">
+            <p class="unit-title">${u.n}. ${u.title}</p>
+            <div class="unit-actions">
+              <a class="open-link" href="${isLocked?'#':u.href}">${isLocked?'Đã khóa':'Open unit'} ▶</a>
+              <button class="star-btn ${isDone?'done':''}" data-idx="${idx}" title="Đánh dấu hoàn thành (demo)">⭐</button>
+            </div>
+          </div>
+        </div>`;
+      trail.appendChild(node);
+    });
+
+    trail.querySelectorAll('.star-btn').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const idx = parseInt(btn.dataset.idx,10);
+        let d = loadDone();
+        if(d.includes(idx)){ d = d.filter(x=>x!==idx); }
+        else {
+          d.push(idx);
+          if (window.bearCelebrate) window.bearCelebrate();
+          if (window.bearSay) window.bearSay(`Tuyệt vời! Hoàn thành Unit ${idx}, Unit tiếp theo đã mở khóa! 🎉`, 'happy');
+        }
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(d));
+        renderTrail();
+      });
+    });
+  }
+  renderTrail();
+
+  (function initXP(){
+    document.getElementById('xpVal').textContent = localStorage.getItem('lc_xp_v1')||'0';
+  })();
+  (function initStreak(){
+    const key='lc_streak_v1', lastKey='lc_last_visit_v1';
+    const today = new Date().toDateString();
+    const last = localStorage.getItem(lastKey);
+    let streak = parseInt(localStorage.getItem(key)||'1',10);
+    if(last !== today){
+      const y = new Date(); y.setDate(y.getDate()-1);
+      streak = (last === y.toDateString()) ? streak+1 : 1;
+      localStorage.setItem(key, streak);
+      localStorage.setItem(lastKey, today);
+    }
+    document.getElementById('streakVal').textContent = streak;
+  })();
+})();
+</script>
+</body>
+</html>
