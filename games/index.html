@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground Games — Language Cafe 2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/games.css">
+</head>
+<body data-unit-id="games" data-total-sections="0">
+
+<header class="unit-header">
+  <div class="wrap row">
+    <a href="../index.html#units" class="back-link">⬅ Trang chủ</a>
+    <span class="unit-title-chip">🎮 Playground Games</span>
+    <span class="unit-progress">⭐ <b id="gameXpVal">0</b> XP từ trò chơi</span>
+  </div>
+</header>
+
+<section class="games-hero">
+  <div class="wrap">
+    <span class="eyebrow">❄️ Ôn tập toàn bộ 12 Unit</span>
+    <h1>Playground Games 🎮</h1>
+    <p>6 trò chơi vui để ôn lại từ vựng và ngữ pháp bạn đã học — chơi cùng Ice Bear!</p>
+  </div>
+</section>
+
+<section class="section-block" style="padding-top:0;">
+  <div class="wrap">
+
+    <!-- ================= GAME MENU ================= -->
+    <div id="gameMenu">
+      <div class="game-menu-label">📘 Trò chơi Từ vựng</div>
+      <div class="game-menu-grid">
+        <div class="game-card vocab" data-game="memory">
+          <div class="gc-ico">🧠</div>
+          <div class="gc-title">Lật thẻ ghi nhớ</div>
+          <div class="gc-desc">Lật thẻ tìm cặp từ tiếng Anh khớp với nghĩa tiếng Việt. Ôn từ vựng cả 12 Unit.</div>
+          <span class="gc-play">Chơi ngay ▶</span>
+        </div>
+        <div class="game-card vocab" data-game="scramble">
+          <div class="gc-ico">🔤</div>
+          <div class="gc-title">Giải mã từ</div>
+          <div class="gc-desc">Xem gợi ý nghĩa, đoán xem các chữ cái xáo trộn tạo thành từ gì.</div>
+          <span class="gc-play">Chơi ngay ▶</span>
+        </div>
+        <div class="game-card vocab" data-game="speedquiz">
+          <div class="gc-ico">⚡</div>
+          <div class="gc-title">Ai nhanh hơn</div>
+          <div class="gc-desc">Chọn nhanh nghĩa đúng trước khi hết giờ. Càng đúng liên tiếp, điểm càng cao!</div>
+          <span class="gc-play">Chơi ngay ▶</span>
+        </div>
+      </div>
+
+      <div class="game-menu-label">📐 Trò chơi Ngữ pháp</div>
+      <div class="game-menu-grid">
+        <div class="game-card grammar" data-game="marathon">
+          <div class="gc-ico">🏁</div>
+          <div class="gc-title">Ngữ pháp tổng hợp</div>
+          <div class="gc-desc">Câu hỏi ngữ pháp trộn từ cả 12 Unit, trả lời nhanh trước khi hết giờ.</div>
+          <span class="gc-play">Chơi ngay ▶</span>
+        </div>
+        <div class="game-card grammar" data-game="race">
+          <div class="gc-ico">🧩</div>
+          <div class="gc-title">Đua ghép câu</div>
+          <div class="gc-desc">Ghép các từ xáo trộn thành câu đúng càng nhanh càng tốt trong 90 giây.</div>
+          <span class="gc-play">Chơi ngay ▶</span>
+        </div>
+        <div class="game-card grammar" data-game="truefalse">
+          <div class="gc-ico">✅</div>
+          <div class="gc-title">Đúng hay Sai</div>
+          <div class="gc-desc">Câu này đúng ngữ pháp hay sai? Bấm thật nhanh trong 60 giây!</div>
+          <span class="gc-play">Chơi ngay ▶</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= GAME PANELS ================= -->
+    <div class="section-card game-panel" id="panel-memory">
+      <div class="game-topbar">
+        <button class="btn ghost small back-to-menu" type="button">⬅ Danh sách trò chơi</button>
+        <div class="game-hud">
+          <span class="hud-pill">🔄 Lượt: <span id="memMoves">0</span></span>
+          <span class="hud-pill">✅ Cặp đúng: <span id="memMatches">0</span>/8</span>
+        </div>
+      </div>
+      <div class="game-stage"><div class="memory-grid" id="memoryGrid"></div></div>
+      <div class="game-end" id="memEnd" style="display:none;"></div>
+    </div>
+
+    <div class="section-card game-panel" id="panel-scramble">
+      <div class="game-topbar">
+        <button class="btn ghost small back-to-menu" type="button">⬅ Danh sách trò chơi</button>
+        <div class="game-hud">
+          <span class="hud-pill">⭐ Điểm: <span id="scrScore">0</span></span>
+          <span class="hud-pill streak">🔥 Chuỗi: <span id="scrStreak">0</span></span>
+          <span class="hud-pill">📍 Câu: <span id="scrRound">0</span>/10</span>
+        </div>
+      </div>
+      <div class="game-stage" id="scrambleStage"></div>
+      <div class="game-end" id="scrEnd" style="display:none;"></div>
+    </div>
+
+    <div class="section-card game-panel" id="panel-speedquiz">
+      <div class="game-topbar">
+        <button class="btn ghost small back-to-menu" type="button">⬅ Danh sách trò chơi</button>
+        <div class="game-hud">
+          <span class="hud-pill">⭐ Điểm: <span id="sqScore">0</span></span>
+          <span class="hud-pill streak">🔥 Chuỗi: <span id="sqStreak">0</span></span>
+          <span class="hud-pill">📍 Câu: <span id="sqRound">0</span>/12</span>
+        </div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="sqTimerFill"></div></div>
+      <div class="game-stage" id="sqStage"></div>
+      <div class="game-end" id="sqEnd" style="display:none;"></div>
+    </div>
+
+    <div class="section-card game-panel" id="panel-marathon">
+      <div class="game-topbar">
+        <button class="btn ghost small back-to-menu" type="button">⬅ Danh sách trò chơi</button>
+        <div class="game-hud">
+          <span class="hud-pill">⭐ Điểm: <span id="mrScore">0</span></span>
+          <span class="hud-pill streak">🔥 Chuỗi: <span id="mrStreak">0</span></span>
+          <span class="hud-pill">📍 Câu: <span id="mrRound">0</span>/12</span>
+        </div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="mrTimerFill"></div></div>
+      <div class="game-stage" id="mrStage"></div>
+      <div class="game-end" id="mrEnd" style="display:none;"></div>
+    </div>
+
+    <div class="section-card game-panel" id="panel-race">
+      <div class="game-topbar">
+        <button class="btn ghost small back-to-menu" type="button">⬅ Danh sách trò chơi</button>
+        <div class="game-hud">
+          <span class="hud-pill">✅ Câu đúng: <span id="raceScore">0</span></span>
+          <span class="hud-pill">⏱️ Còn lại: <span id="raceTime">90</span>s</span>
+        </div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="raceTimerFill"></div></div>
+      <div class="game-stage" id="raceStage"></div>
+      <div class="game-end" id="raceEnd" style="display:none;"></div>
+    </div>
+
+    <div class="section-card game-panel" id="panel-truefalse">
+      <div class="game-topbar">
+        <button class="btn ghost small back-to-menu" type="button">⬅ Danh sách trò chơi</button>
+        <div class="game-hud">
+          <span class="hud-pill">✅ Đúng: <span id="tfScore">0</span></span>
+          <span class="hud-pill streak">🔥 Chuỗi: <span id="tfStreak">0</span></span>
+          <span class="hud-pill">⏱️ Còn lại: <span id="tfTime">60</span>s</span>
+        </div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="tfTimerFill"></div></div>
+      <div class="game-stage" id="tfStage"></div>
+      <div class="game-end" id="tfEnd" style="display:none;"></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="unit-footer">
+  <div class="wrap">Language Cafe 2 · Basic English 3</div>
+  <div class="credit">Made with ❄️ for curious learners, accompanied by Ice Bear 🐻‍❄️</div>
+</footer>
+
+<script>
+  window.BEAR_TIPS = [
+    'Chơi game cũng là học đó! 🎮',
+    'Ôn từ vựng và ngữ pháp mỗi ngày nhé!',
+    'Chuỗi đúng liên tiếp sẽ cho điểm cao hơn 🔥',
+    'Thua không sao, chơi lại là giỏi hơn ngay!',
+  ];
+</script>
+<script src="../assets/game-data.js"></script>
+<script src="../assets/exercises.js"></script>
+<script src="../assets/companion.js"></script>
+<script src="../assets/tracking-config.js"></script>
+<script src="../assets/tracking.js"></script>
+<script>
+(function(){
+  /* ---------------- shared helpers ---------------- */
+  function shuffle(arr){
+    const a = arr.slice();
+    for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+  function sample(arr, n){ return shuffle(arr).slice(0, n); }
+  function norm(s){ return (s||'').toString().toLowerCase().trim().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' '); }
+  function el(tag, cls, html){ const e = document.createElement(tag); if(cls) e.className = cls; if(html!==undefined) e.innerHTML = html; return e; }
+
+  const GAME_XP_KEY = 'lc_game_xp_v1';
+  function addGameXP(n){
+    const cur = parseInt(localStorage.getItem(GAME_XP_KEY)||'0',10) + n;
+    localStorage.setItem(GAME_XP_KEY, cur);
+    document.getElementById('gameXpVal').textContent = cur;
+    const mainXp = parseInt(localStorage.getItem('lc_xp_v1')||'0',10) + n;
+    localStorage.setItem('lc_xp_v1', mainXp);
+  }
+  document.getElementById('gameXpVal').textContent = localStorage.getItem(GAME_XP_KEY)||'0';
+
+  function flash(target, ok){
+    target.classList.remove('flash-correct','flash-wrong');
+    void target.offsetWidth;
+    target.classList.add(ok ? 'flash-correct' : 'flash-wrong');
+  }
+
+  function endScreen(container, emoji, title, stats, onReplay){
+    container.innerHTML = '';
+    container.style.display = 'block';
+    const wrap = el('div','game-end');
+    wrap.innerHTML = `<div class="ge-emoji">${emoji}</div><h3>${title}</h3>
+      <div class="ge-stats">${stats.map(s=>`<span class="hud-pill">${s}</span>`).join('')}</div>`;
+    const replayBtn = el('button','btn success','🔁 Chơi lại');
+    replayBtn.type = 'button';
+    replayBtn.addEventListener('click', onReplay);
+    wrap.appendChild(replayBtn);
+    container.appendChild(wrap);
+  }
+
+  /* ---------------- menu wiring ---------------- */
+  const menu = document.getElementById('gameMenu');
+  const panels = [...document.querySelectorAll('.game-panel')];
+  const starters = {
+    memory: startMemory, scramble: startScramble, speedquiz: startSpeedQuiz,
+    marathon: startMarathon, race: startRace, truefalse: startTrueFalse
+  };
+  const stoppers = {};
+
+  document.querySelectorAll('.game-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const game = card.dataset.game;
+      menu.style.display = 'none';
+      panels.forEach(p=> p.classList.remove('active'));
+      document.getElementById('panel-'+game).classList.add('active');
+      starters[game]();
+    });
+  });
+  document.querySelectorAll('.back-to-menu').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      Object.values(stoppers).forEach(fn=> fn && fn());
+      panels.forEach(p=> p.classList.remove('active'));
+      menu.style.display = 'block';
+      window.scrollTo({top: menu.offsetTop - 90, behavior:'smooth'});
+    });
+  });
+
+  /* ================= GAME 1: MEMORY MATCH ================= */
+  const translatableVocab = (window.GAME_VOCAB_POOL||[]).filter(v=> v.meaning.toLowerCase() !== v.word.toLowerCase());
+  function startMemory(){
+    document.getElementById('memEnd').style.display = 'none';
+    const pairsSrc = sample(translatableVocab.length>=8 ? translatableVocab : window.GAME_VOCAB_POOL, 8);
+    let cards = [];
+    pairsSrc.forEach((p, i)=>{
+      cards.push({pairId:i, label:p.word, unit:p.unit, matched:false});
+      cards.push({pairId:i, label:p.meaning, unit:p.unit, matched:false});
+    });
+    cards = shuffle(cards);
+    let moves = 0, matches = 0, flipped = [], busy = false;
+    document.getElementById('memMoves').textContent = '0';
+    document.getElementById('memMatches').textContent = '0';
+    const grid = document.getElementById('memoryGrid');
+    grid.innerHTML = '';
+    const cardEls = cards.map((c, idx)=>{
+      const cardEl = el('div','memory-card');
+      cardEl.innerHTML = `<div class="mc-inner">
+        <div class="mc-face mc-back">🐻‍❄️</div>
+        <div class="mc-face mc-front">${c.label}</div>
+      </div>`;
+      cardEl.addEventListener('click', ()=> onFlip(idx, cardEl));
+      grid.appendChild(cardEl);
+      return cardEl;
+    });
+
+    function onFlip(idx, cardEl){
+      if (busy || cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+      cardEl.classList.add('flipped');
+      flipped.push(idx);
+      if (flipped.length === 2){
+        moves++; document.getElementById('memMoves').textContent = moves;
+        busy = true;
+        const [i1, i2] = flipped;
+        if (cards[i1].pairId === cards[i2].pairId){
+          cards[i1].matched = true; cards[i2].matched = true;
+          cardEls[i1].classList.add('matched'); cardEls[i2].classList.add('matched');
+          matches++; document.getElementById('memMatches').textContent = matches;
+          flipped = []; busy = false;
+          if (matches === 8){
+            addGameXP(15);
+            endScreen(document.getElementById('memEnd'), '🎉', 'Hoàn thành!',
+              [`🔄 ${moves} lượt`, `⭐ +15 XP`], startMemory);
+          }
+        } else {
+          setTimeout(()=>{
+            cardEls[i1].classList.remove('flipped'); cardEls[i2].classList.remove('flipped');
+            flipped = []; busy = false;
+          }, 800);
+        }
+      }
+    }
+  }
+
+  /* ================= GAME 2: WORD SCRAMBLE ================= */
+  function scrambleLetters(word){
+    const letters = word.replace(/\s+/g,'').split('');
+    let attempt = letters.slice();
+    for (let t=0; t<12; t++){
+      attempt = shuffle(letters);
+      if (attempt.join('') !== letters.join('')) break;
+    }
+    return attempt;
+  }
+  let scrState;
+  function startScramble(){
+    document.getElementById('scrEnd').style.display = 'none';
+    scrState = { round:0, score:0, streak:0, words: sample(translatableVocab.length>=10?translatableVocab:window.GAME_VOCAB_POOL, 10) };
+    document.getElementById('scrScore').textContent = '0';
+    document.getElementById('scrStreak').textContent = '0';
+    nextScrambleRound();
+  }
+  function nextScrambleRound(){
+    if (scrState.round >= 10){
+      addGameXP(scrState.score);
+      endScreen(document.getElementById('scrEnd'), '🔤', 'Xong rồi!',
+        [`⭐ ${scrState.score} điểm`, `🔥 Chuỗi tốt nhất: ${scrState.bestStreak||0}`], startScramble);
+      return;
+    }
+    const item = scrState.words[scrState.round];
+    scrState.round++;
+    document.getElementById('scrRound').textContent = scrState.round;
+    const scrambled = scrambleLetters(item.word);
+    const stage = document.getElementById('scrambleStage');
+    stage.innerHTML = `
+      <span class="game-unit-tag">Unit ${item.unit}</span>
+      <div class="scramble-word">${scrambled.map(ch=>`<div class="letter-tile">${ch}</div>`).join('')}</div>
+      <p style="font-weight:700;color:var(--blue-700);">Gợi ý: ${item.meaning}</p>
+      <input type="text" class="scramble-input" id="scrInput" autocomplete="off" spellcheck="false" placeholder="Nhập từ bạn đoán...">
+      <div class="scramble-feedback" id="scrFeedback"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn small" id="scrCheckBtn" type="button">Kiểm tra</button>
+        <button class="btn ghost small" id="scrHintBtn" type="button">💡 Gợi ý chữ đầu</button>
+        <button class="btn ghost small" id="scrSkipBtn" type="button">Bỏ qua ▶</button>
+      </div>`;
+    const input = document.getElementById('scrInput');
+    input.focus();
+    const fb = document.getElementById('scrFeedback');
+    document.getElementById('scrCheckBtn').addEventListener('click', ()=> checkScramble(item, input, fb));
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter') checkScramble(item, input, fb); });
+    document.getElementById('scrHintBtn').addEventListener('click', ()=>{ input.placeholder = item.word[0].toUpperCase()+'...'; });
+    document.getElementById('scrSkipBtn').addEventListener('click', ()=>{ scrState.streak = 0; document.getElementById('scrStreak').textContent='0'; nextScrambleRound(); });
+  }
+  function checkScramble(item, input, fb){
+    if (norm(input.value) === norm(item.word)){
+      scrState.score += 10; scrState.streak++;
+      scrState.bestStreak = Math.max(scrState.bestStreak||0, scrState.streak);
+      document.getElementById('scrScore').textContent = scrState.score;
+      document.getElementById('scrStreak').textContent = scrState.streak;
+      fb.textContent = '✅ Chính xác!'; fb.className = 'scramble-feedback ok';
+      input.disabled = true;
+      setTimeout(nextScrambleRound, 900);
+    } else {
+      scrState.streak = 0; document.getElementById('scrStreak').textContent = '0';
+      fb.textContent = '❌ Chưa đúng, thử lại nhé!'; fb.className = 'scramble-feedback bad';
+    }
+  }
+
+  /* ---------------- shared round-timer quiz engine (speed quiz + marathon) ---------------- */
+  function runTimedQuiz(cfg){
+    // cfg: {totalRounds, perQuestionSeconds, buildQuestion(round)->{prompt, options, correctIndex, tag},
+    //       scoreEl, streakEl, roundEl, timerFillEl, stageEl, endEl, xpPerCorrect, startFn, emoji, title}
+    let round = 0, score = 0, streak = 0, bestStreak = 0, timerId = null, remaining = 0;
+    let curCorrectIndex = -1, curOptWrap = null;
+    cfg.scoreEl.textContent = '0'; cfg.streakEl.textContent = '0'; cfg.roundEl.textContent = '0';
+    cfg.endEl.style.display = 'none';
+
+    function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+    stoppers[cfg.key] = stopTimer;
+
+    function startTimerBar(){
+      remaining = cfg.perQuestionSeconds * 10;
+      const total = remaining;
+      cfg.timerFillEl.style.width = '100%';
+      cfg.timerFillEl.classList.remove('low');
+      stopTimer();
+      timerId = setInterval(()=>{
+        remaining -= 1;
+        const pct = Math.max(0, (remaining/total)*100);
+        cfg.timerFillEl.style.width = pct + '%';
+        if (pct < 25) cfg.timerFillEl.classList.add('low');
+        if (remaining <= 0){ stopTimer(); handleAnswer(-1, curCorrectIndex, curOptWrap); }
+      }, 100);
+    }
+
+    function nextRound(){
+      if (round >= cfg.totalRounds){
+        stopTimer();
+        addGameXP(score);
+        endScreen(cfg.endEl, cfg.emoji, cfg.title,
+          [`⭐ ${score} điểm`, `🔥 Chuỗi tốt nhất: ${bestStreak}`, `+${score} XP`], cfg.startFn);
+        return;
+      }
+      round++;
+      cfg.roundEl.textContent = round;
+      const q = cfg.buildQuestion();
+      cfg.stageEl.innerHTML = `
+        ${q.tag ? `<span class="game-unit-tag">Unit ${q.tag}</span>` : ''}
+        <div class="quiz-prompt">${q.prompt}</div>
+        <div class="quiz-options"></div>`;
+      const optWrap = cfg.stageEl.querySelector('.quiz-options');
+      curCorrectIndex = q.correctIndex; curOptWrap = optWrap;
+      q.options.forEach((optText, oi)=>{
+        const b = el('button','opt-btn', optText);
+        b.type = 'button';
+        b.addEventListener('click', ()=> handleAnswer(oi, q.correctIndex, optWrap));
+        optWrap.appendChild(b);
+      });
+      startTimerBar();
+    }
+
+    function handleAnswer(chosenIndex, correctIndex, optWrap){
+      stopTimer();
+      const buttons = optWrap.querySelectorAll('.opt-btn');
+      buttons.forEach(b=> b.disabled = true);
+      const correct = chosenIndex === correctIndex;
+      buttons[correctIndex]?.classList.add('correct');
+      if (!correct && chosenIndex>=0) buttons[chosenIndex]?.classList.add('incorrect');
+      if (correct){ score += 10; streak++; bestStreak = Math.max(bestStreak, streak); }
+      else { streak = 0; }
+      cfg.scoreEl.textContent = score; cfg.streakEl.textContent = streak;
+      setTimeout(nextRound, 900);
+    }
+
+    nextRound();
+  }
+
+  /* ================= GAME 3: SPEED VOCAB QUIZ ================= */
+  function startSpeedQuiz(){
+    runTimedQuiz({
+      key:'speedquiz', totalRounds:12, perQuestionSeconds:8,
+      scoreEl:document.getElementById('sqScore'), streakEl:document.getElementById('sqStreak'),
+      roundEl:document.getElementById('sqRound'), timerFillEl:document.getElementById('sqTimerFill'),
+      stageEl:document.getElementById('sqStage'), endEl:document.getElementById('sqEnd'),
+      emoji:'⚡', title:'Hoàn thành!', startFn:startSpeedQuiz,
+      buildQuestion(){
+        const pool = translatableVocab.length>=10 ? translatableVocab : window.GAME_VOCAB_POOL;
+        const item = pool[Math.floor(Math.random()*pool.length)];
+        const distractors = sample(pool.filter(p=>p.meaning!==item.meaning), 3).map(p=>p.meaning);
+        const options = shuffle([item.meaning, ...distractors]);
+        return { prompt: item.word, options, correctIndex: options.indexOf(item.meaning), tag: item.unit };
+      }
+    });
+  }
+
+  /* ================= GAME 4: GRAMMAR MARATHON ================= */
+  function startMarathon(){
+    runTimedQuiz({
+      key:'marathon', totalRounds:12, perQuestionSeconds:10,
+      scoreEl:document.getElementById('mrScore'), streakEl:document.getElementById('mrStreak'),
+      roundEl:document.getElementById('mrRound'), timerFillEl:document.getElementById('mrTimerFill'),
+      stageEl:document.getElementById('mrStage'), endEl:document.getElementById('mrEnd'),
+      emoji:'🏁', title:'Về đích!', startFn:startMarathon,
+      buildQuestion(){
+        const pool = window.GAME_GRAMMAR_POOL;
+        const q = pool[Math.floor(Math.random()*pool.length)];
+        const order = shuffle(q.options.map((o,i)=>i));
+        const options = order.map(i=>q.options[i]);
+        return { prompt: q.text, options, correctIndex: order.indexOf(q.answer), tag: q.unit };
+      }
+    });
+  }
+
+  /* ================= GAME 5: SENTENCE BUILDER RACE ================= */
+  function startRace(){
+    document.getElementById('raceEnd').style.display = 'none';
+    let score = 0, timeLeft = 90;
+    document.getElementById('raceScore').textContent = '0';
+    document.getElementById('raceTime').textContent = '90';
+    const fillEl = document.getElementById('raceTimerFill');
+    fillEl.style.width = '100%'; fillEl.classList.remove('low');
+    const stage = document.getElementById('raceStage');
+    let placed = [], bankWords = [], answer = '';
+
+    function endRace(){
+      clearInterval(masterId);
+      addGameXP(score*5);
+      endScreen(document.getElementById('raceEnd'), '🧩', 'Hết giờ!',
+        [`✅ ${score} câu đúng`, `⭐ +${score*5} XP`], startRace);
+    }
+    stoppers.race = ()=> clearInterval(masterId);
+    const masterId = setInterval(()=>{
+      timeLeft--;
+      document.getElementById('raceTime').textContent = Math.max(0,timeLeft);
+      const pct = Math.max(0,(timeLeft/90)*100);
+      fillEl.style.width = pct+'%';
+      if (pct<25) fillEl.classList.add('low');
+      if (timeLeft<=0) endRace();
+    }, 1000);
+
+    function loadSentence(){
+      const pool = window.GAME_SENTENCE_POOL;
+      const item = pool[Math.floor(Math.random()*pool.length)];
+      answer = item.sentence;
+      const words = answer.replace(/[.?!]$/,'').split(' ');
+      const order = shuffle(words.map((w,i)=>i));
+      placed = [];
+      renderRace(item.unit, words, order);
+    }
+    function renderRace(unit, words, order){
+      stage.innerHTML = `
+        <span class="game-unit-tag">Unit ${unit}</span>
+        <div class="race-sentence-area">
+          <div class="wo-answer" id="raceAnswer"></div>
+          <div class="wo-bank" id="raceBank"></div>
+          <button class="btn small" id="raceCheckBtn" type="button" style="margin-top:10px;">Kiểm tra</button>
+          <div class="wo-result" id="raceResult"></div>
+        </div>`;
+      const bankEl = document.getElementById('raceBank');
+      const answerEl = document.getElementById('raceAnswer');
+      function draw(){
+        bankEl.innerHTML=''; answerEl.innerHTML='';
+        order.forEach(i=>{
+          const used = placed.includes(i);
+          const chip = el('button','word-chip'+(used?' used':''), words[i]);
+          chip.type='button'; chip.disabled = used;
+          chip.addEventListener('click', ()=>{ placed.push(i); draw(); });
+          bankEl.appendChild(chip);
+        });
+        placed.forEach((i,pi)=>{
+          const chip = el('button','word-chip placed', words[i]);
+          chip.type='button';
+          chip.addEventListener('click', ()=>{ placed.splice(pi,1); draw(); });
+          answerEl.appendChild(chip);
+        });
+      }
+      draw();
+      document.getElementById('raceCheckBtn').addEventListener('click', ()=>{
+        const built = placed.map(i=>words[i]).join(' ');
+        const ok = norm(built) === norm(words.join(' '));
+        const resultEl = document.getElementById('raceResult');
+        if (ok){
+          score++; document.getElementById('raceScore').textContent = score;
+          resultEl.textContent = '✅ Chính xác!'; resultEl.className = 'wo-result ok';
+          flash(stage, true);
+        } else {
+          resultEl.textContent = '❌ Đáp án: ' + words.join(' '); resultEl.className = 'wo-result bad';
+          flash(stage, false);
+        }
+        setTimeout(loadSentence, 850);
+      });
+    }
+    loadSentence();
+  }
+
+  /* ================= GAME 6: TRUE/FALSE SPEED ROUND ================= */
+  function startTrueFalse(){
+    document.getElementById('tfEnd').style.display = 'none';
+    let score = 0, streak = 0, bestStreak = 0, timeLeft = 60;
+    document.getElementById('tfScore').textContent = '0';
+    document.getElementById('tfStreak').textContent = '0';
+    document.getElementById('tfTime').textContent = '60';
+    const fillEl = document.getElementById('tfTimerFill');
+    fillEl.style.width = '100%'; fillEl.classList.remove('low');
+    const stage = document.getElementById('tfStage');
+
+    function endTF(){
+      clearInterval(masterId);
+      addGameXP(score*3);
+      endScreen(document.getElementById('tfEnd'), '✅', 'Hết giờ!',
+        [`⭐ ${score} câu đúng`, `🔥 Chuỗi tốt nhất: ${bestStreak}`, `+${score*3} XP`], startTrueFalse);
+    }
+    stoppers.truefalse = ()=> clearInterval(masterId);
+    const masterId = setInterval(()=>{
+      timeLeft--;
+      document.getElementById('tfTime').textContent = Math.max(0,timeLeft);
+      const pct = Math.max(0,(timeLeft/60)*100);
+      fillEl.style.width = pct+'%';
+      if (pct<25) fillEl.classList.add('low');
+      if (timeLeft<=0) endTF();
+    }, 1000);
+
+    function loadTF(){
+      const pool = window.GAME_GRAMMAR_POOL;
+      const q = pool[Math.floor(Math.random()*pool.length)];
+      const isTrueRound = Math.random() < 0.5;
+      let chosenIdx;
+      if (isTrueRound) chosenIdx = q.answer;
+      else {
+        const wrongIdx = q.options.map((_,i)=>i).filter(i=>i!==q.answer);
+        chosenIdx = wrongIdx[Math.floor(Math.random()*wrongIdx.length)];
+      }
+      const sentence = q.text.includes('___') ? q.text.replace('___', q.options[chosenIdx]) : q.options[chosenIdx];
+      stage.innerHTML = `
+        <span class="game-unit-tag">Unit ${q.unit}</span>
+        <div class="tf-sentence">${sentence}</div>
+        <div class="tf-buttons">
+          <button class="tf-btn true-btn" id="tfTrueBtn" type="button">✅ Đúng</button>
+          <button class="tf-btn false-btn" id="tfFalseBtn" type="button">❌ Sai</button>
+        </div>`;
+      function answer(userSaysTrue){
+        document.getElementById('tfTrueBtn').disabled = true;
+        document.getElementById('tfFalseBtn').disabled = true;
+        const correct = userSaysTrue === isTrueRound;
+        if (correct){ score++; streak++; bestStreak = Math.max(bestStreak, streak); flash(stage, true); }
+        else { streak = 0; flash(stage, false); }
+        document.getElementById('tfScore').textContent = score;
+        document.getElementById('tfStreak').textContent = streak;
+        setTimeout(loadTF, 600);
+      }
+      document.getElementById('tfTrueBtn').addEventListener('click', ()=> answer(true));
+      document.getElementById('tfFalseBtn').addEventListener('click', ()=> answer(false));
+    }
+    loadTF();
+  }
+
+})();
+</script>
+</body>
+</html>

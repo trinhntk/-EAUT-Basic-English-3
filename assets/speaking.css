@@ -1,0 +1,75 @@
+/* Language Cafe 2 - Speaking Practice styles (B1-level speaking cue cards) */
+
+.speaking-hero{padding:34px 0 10px;text-align:center;}
+.speaking-hero h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:4px 0;color:var(--blue-900);}
+.speaking-hero p{color:var(--blue-700);font-weight:700;margin:6px 0 0;}
+
+.sp-unit{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);border:2px solid #eaf4ff;
+  margin-bottom:18px;overflow:hidden;}
+.sp-unit-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;flex-wrap:wrap;}
+.sp-unit-header:hover{background:var(--blue-100);}
+.sp-unit-header .sp-unit-num{width:40px;height:40px;border-radius:50%;background:var(--blue-900);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto;}
+.sp-unit-header .sp-unit-titles{flex:1;min-width:180px;}
+.sp-unit-header .sp-unit-title{font-weight:800;color:var(--blue-900);font-size:1.1rem;}
+.sp-unit-header .sp-unit-target{font-size:.82rem;color:#4a6484;font-weight:600;margin-top:2px;}
+.sp-unit-header .sp-unit-caret{font-size:1.3rem;color:var(--blue-700);transition:transform .2s;flex:0 0 auto;}
+.sp-unit.open .sp-unit-caret{transform:rotate(180deg);}
+.sp-unit-body{display:none;padding:0 22px 22px;}
+.sp-unit.open .sp-unit-body{display:block;}
+.sp-unit.coming-soon .sp-unit-header{cursor:default;opacity:.65;}
+.sp-unit.coming-soon .sp-unit-header:hover{background:none;}
+
+.sp-card{border:2px solid #eaf4ff;border-radius:var(--radius-md);padding:18px 20px;margin-top:16px;background:var(--blue-100);}
+.sp-card-title{font-weight:800;color:var(--blue-900);font-size:1.05rem;margin-bottom:12px;}
+
+/* ---------- Cue card (speaking prompt) ---------- */
+.sp-cuecard-box{background:#fff;border:2px solid var(--blue-300);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:14px;}
+.sp-cuecard-box .sp-cuecard-prompt{font-weight:800;color:var(--blue-900);font-size:1rem;margin-bottom:10px;}
+.sp-cuecard-box .sp-cuecard-say{font-weight:700;color:var(--blue-700);font-size:.86rem;margin-bottom:6px;}
+.sp-cuecard-box ul{margin:0;padding-left:20px;}
+.sp-cuecard-box li{margin-bottom:5px;color:var(--navy);font-weight:600;font-size:.92rem;}
+
+/* ---------- Idea-building hints ---------- */
+.sp-idea-box{background:#fff3e0;border:2px solid #ffce54;border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:14px;}
+.sp-idea-box h5{margin:0 0 8px;color:#7a5a00;font-size:.92rem;}
+.sp-idea-box ol{margin:0;padding-left:20px;}
+.sp-idea-box li{margin-bottom:5px;color:#5c4300;font-weight:600;font-size:.9rem;}
+
+/* ---------- Vocabulary chips ---------- */
+.sp-vocab-title{font-weight:800;color:var(--blue-700);font-size:.9rem;margin:0 0 8px;}
+.sp-vocab-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.sp-vocab-chip{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--blue-300);
+  border-radius:999px;padding:5px 12px 5px 6px;font-size:.84rem;}
+.sp-vocab-chip .play-btn{width:24px;height:24px;border-radius:50%;background:var(--blue-500);color:#fff;border:none;
+  cursor:pointer;flex:0 0 auto;font-size:.72rem;}
+.sp-vocab-chip .play-btn:hover{background:var(--blue-700);}
+.sp-vocab-chip b{color:var(--blue-900);}
+.sp-vocab-chip span{color:#4a6484;}
+
+/* ---------- Model answer ---------- */
+.sp-model-box{background:#fff;border:2px dashed var(--blue-300);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:14px;}
+.sp-model-title{font-weight:800;color:var(--blue-700);font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sp-model-transcript{display:none;line-height:1.7;color:var(--navy);font-size:.92rem;margin-top:10px;white-space:pre-wrap;}
+.sp-model-transcript.show{display:block;}
+
+.sp-recorders{display:grid;grid-template-columns:1fr;gap:14px;}
+.sp-recorder{background:#fff;border:2px dashed var(--blue-300);border-radius:var(--radius-sm);padding:14px 16px;text-align:center;}
+.sp-recorder .sr-label{font-weight:800;color:var(--blue-900);font-size:.88rem;margin-bottom:10px;}
+.sr-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue-500);color:#fff;border:none;
+  padding:10px 18px;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;}
+.sr-btn:hover{background:var(--blue-700);}
+.sr-btn.recording{background:var(--accent-red);animation:pulseRec 1s infinite;}
+@keyframes pulseRec{0%,100%{box-shadow:0 0 0 0 rgba(239,106,106,.5);}50%{box-shadow:0 0 0 8px rgba(239,106,106,0);}}
+.sr-timer{font-weight:800;color:var(--blue-700);font-size:.85rem;margin-top:6px;}
+.sr-playback{margin-top:10px;display:none;flex-direction:column;align-items:center;gap:8px;}
+.sr-playback.show{display:flex;}
+.sr-playback audio{width:100%;max-width:260px;}
+.sr-redo{background:none;border:2px solid var(--blue-300);color:var(--blue-700);font-weight:700;font-size:.8rem;
+  padding:5px 14px;border-radius:999px;cursor:pointer;}
+.sr-error{color:var(--accent-red);font-size:.82rem;font-weight:700;margin-top:8px;}
+
+.sp-guide{background:#fff3e0;border:2px solid #ffce54;border-radius:var(--radius-md);padding:18px 22px;margin:20px 0 10px;}
+.sp-guide h4{margin:0 0 10px;color:#7a5a00;}
+.sp-guide ol{margin:0;padding-left:20px;}
+.sp-guide li{margin-bottom:6px;color:#5c4300;font-weight:600;}
