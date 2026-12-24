@@ -131,7 +131,7 @@
         <h3>👋 Xin chào!</h3>
         <p>Trước khi bắt đầu học, hãy nhập đầy đủ, chính xác họ tên và lớp của bạn nhé:</p>
         <ul class="lc-pm-guide">
-          <li>📋 Thông tin này dùng để <b>tính điểm quá trình học phần Tiếng Anh 1</b>, nên hãy ghi đúng như trong danh sách lớp (không viết tắt).</li>
+          <li>📋 Thông tin này dùng để <b>tính điểm quá trình học phần Tiếng Anh 3</b>, nên hãy ghi đúng như trong danh sách lớp (không viết tắt).</li>
           <li>📱 Tiến độ học của bạn (bài đã làm, điểm XP...) được lưu trên <b>chính thiết bị bạn đang dùng</b> — hãy luôn học bằng một điện thoại/máy tính quen thuộc để không bị mất tiến độ đã lưu.</li>
         </ul>
         <label>Họ và tên</label>
